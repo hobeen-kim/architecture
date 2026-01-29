@@ -1,0 +1,21 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: reservation-wait-api
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+auth:
+  jwt:
+    secretBase64: ${AUTH_JWT_SECRET_BASE64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+    issuer: ${AUTH_JWT_ISSUER:ktx}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,185 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.62);
+  font-weight: 700;
+}
+
+select {
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+input {
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Train-shaped seat layout */
+
+.trainShell {
+  position: relative;
+  border-radius: 28px;
+  padding: 18px 16px;
+  background:
+    radial-gradient(600px 220px at 50% 0%, rgba(255, 196, 81, 0.18), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.55));
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.06);
+}
+
+.trainShell::before,
+.trainShell::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 26px;
+  border-radius: 26px;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.trainShell::before {
+  left: -10px;
+}
+
+.trainShell::after {
+  right: -10px;
+}
+
+.trainInner {
+  display: grid;
+  gap: 10px;
+}
+
+.trainRow {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.rowNo {
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.55);
+  text-align: right;
+}
+
+.rowSeats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 18px repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.aisle {
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px dashed rgba(0, 0, 0, 0.08);
+}
+
+.seat {
+  text-align: left;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    border-color 120ms ease;
+}
+
+.seat:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.seat.available {
+  border-color: rgba(19, 110, 75, 0.25);
+}
+
+.seat.held {
+  opacity: 0.75;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.06),
+      rgba(0, 0, 0, 0.06) 6px,
+      rgba(255, 255, 255, 0.55) 6px,
+      rgba(255, 255, 255, 0.55) 12px
+    );
+  border-color: rgba(0, 0, 0, 0.14);
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.seat.heldByMe {
+  border-color: rgba(16, 74, 138, 0.35);
+  background: rgba(233, 244, 255, 0.8);
+}
+
+.seat.selected {
+  border-color: rgba(19, 110, 75, 0.55);
+  background: rgba(220, 255, 236, 0.75);
+}
+
+.seatNo {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.seatMeta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.confirmBar {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.confirmTitle {
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.confirmValue {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.88);
+}
+
+@media (max-width: 720px) {
+  .trainRow {
+    grid-template-columns: 22px 1fr;
+  }
+  .rowSeats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 12px repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .confirmBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ktx
+      POSTGRES_PASSWORD: ktx
+      POSTGRES_DB: ktx
+    expose:
+      - "5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  redis:
+    image: redis:7
+    expose:
+      - "6379"
+
+  mq:
+    image: rabbitmq:3-management
+    expose:
+      - "5672"
+      - "15672"
+
+  reservation-wait-api:
+    build:
+      context: ..
+      dockerfile: api-server/reservation-wait-api/Dockerfile
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      AUTH_JWT_SECRET_BASE64: ${AUTH_JWT_SECRET_BASE64:-MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+      AUTH_JWT_ISSUER: ${AUTH_JWT_ISSUER:-ktx}
+      KTX_TEST_MODE: "true"
+      KTX_TEST_SECRET: "dev-secret"
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+
+  reservation-api:
+    build:
+      context: ..
+      dockerfile: api-server/reservation-api/Dockerfile
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ktx
+      POSTGRES_USER: ktx
+      POSTGRES_PASSWORD: ktx
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      AUTH_JWT_SECRET_BASE64: ${AUTH_JWT_SECRET_BASE64:-MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+      AUTH_JWT_ISSUER: ${AUTH_JWT_ISSUER:-ktx}
+    ports:
+      - "8082:8082"
+    depends_on:
+      - postgres
+      - redis
+
+  web-server:
+    build:
+      context: ..
+      dockerfile: web-server/Dockerfile
+      args:
+        VITE_KTX_TEST_MODE: "true"
+    ports:
+      - "5173:80"
+    depends_on:
+      - reservation-wait-api
+      - reservation-api
+
+volumes:
+  postgres_data:
